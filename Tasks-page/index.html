@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="../public/img/icon.png" />
+
+    <link rel="stylesheet" href="../style/output.css" />
+    <title>Tasks</title>
+  </head>
+  <body class="min-h-screen bg-gray-50 md:bg-white font-inter">
+    <!-- All icons -->
+    <svg class="hidden">
+      <!-- Bars icon -->
+      <symbol
+        id="bars-3"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+        />
+      </symbol>
+
+      <!-- Check icon -->
+      <symbol
+        id="check"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m4.5 12.75 6 6 9-13.5"
+        />
+      </symbol>
+
+      <!-- list-bullet -->
+      <symbol
+        id="list-bullet"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+        />
+      </symbol>
+
+      <!-- Clock icon -->
+      <symbol
+        id="clock"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+        />
+      </symbol>
+
+      <!-- Exclamation icon -->
+      <symbol
+        id="exclamation-circle"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"
+        />
+      </symbol>
+
+      <!-- magnifying-glass -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="magnifying-glass"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+        />
+      </symbol>
+
+      <!-- squares-2x2 -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="squares-2x2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
+        />
+      </symbol>
+
+      <!-- chevron-down -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="chevron-down"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m19.5 8.25-7.5 7.5-7.5-7.5"
+        />
+      </symbol>
+
+      <!-- plus -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="plus"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 4.5v15m7.5-7.5h-15"
+        />
+      </symbol>
+
+      <!-- user-circle -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="user-circle"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"
+        />
+      </symbol>
+
+      <!-- home -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6 stroke-2"
+        id="home"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+        />
+      </symbol>
+
+      <!-- calendar -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="calender"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"
+        />
+      </symbol>
+
+      <!-- question-mark-circle -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="question-mark-circle"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"
+        />
+      </symbol>
+
+      <!-- Setting -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="cog-6-tooth"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"
+        />
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+        />
+      </symbol>
+
+      <!-- login -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="arrow-right-end-on-rectangle"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25"
+        />
+      </symbol>
+      <!-- sign in -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="arrow-left-end-on-rectangle"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75"
+        />
+      </symbol>
+
+      <!-- x-mark -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="x-mark"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18 18 6M6 6l12 12"
+        />
+      </symbol>
+
+      <!-- ellipsis-vertical -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="ellipsis-vertical"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z"
+        />
+      </symbol>
+
+      <!-- Trash -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="trash"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+        />
+      </symbol>
+
+      <!-- pencil -->
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        id="pencil"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125"
+        />
+    </symbol>
+    </svg>
+    <header>
+      <div
+        class="flex sm:items-center justify-between md:justify-start gap-5 bg-blue-500 px-2.5 py-4 sm:px-6 md:bg-white md:px-8 md:py-6 rounded-br-2xl rounded-bl-2xl"
+      >
+        <!-- Desktop icon -->
+        <span class="hidden rounded-2xl bg-blue-500 p-2 md:inline-flex">
+          <svg class="h-10 w-10 text-white lg:h-14 lg:w-14">
+            <use href="#check"></use>
+          </svg>
+        </span>
+
+        <!-- Title -->
+        <h1
+          class="text-2xl font-bold text-white sm:text-3xl md:text-4xl md:text-black lg:text-5xl"
+        >
+          Tasks
+        </h1>
+
+        <!-- Mobile menu icon -->
+        <button
+          type="button"
+          aria-label="Open menu"
+          class="berger-menu rounded-lg p-1 text-white md:hidden"
+        >
+          <svg class="h-7 w-7">
+            <use href="#bars-3"></use>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <!-- Mobile Header Menu -->
+    <div
+      class="side-bare md:hidden fixed inset-0 bg-black/40 z-[60] hidden"
+      id="mobile-menu"
+    >
+      <div
+        class="fixed top-0 left-0 h-full bg-white w-70 rounded-tr-2xl rounded-br-2xl p-4 flex flex-col"
+      >
+        <div class="flex justify-end">
+          <button aria-label="Close menu" class="close-modal" type="button">
+            <svg class="h-4 w-4">
+              <use href="#x-mark"></use>
+            </svg>
+          </button>
+        </div>
+        <!-- User Image & Name -->
+        <div class="flex items-center gap-5 w-full pt-3 font-medium">
+          <!-- User image -->
+          <img
+            alt=""
+            class="w-[20%] rounded-full"
+            src="../public/img/profile.jpg"
+          />
+          <!-- user name & email -->
+          <div class="user-info">
+            <span class="user-name"> Elaheh Bafandeh </span>
+            <span class="user-email text-[12px] text-zinc-500">
+              elahehbafandeh18@gamil.com
+            </span>
+          </div>
+        </div>
+        <!-- Menu Items -->
+        <div class="mt-10 pb-4 border-b border-zinc-400">
+          <!-- Home -->
+          <div
+            class="flex items-center gap-5 text-blue-500 bg-blue-200 p-2 mb-3 rounded-xl"
+          >
+            <svg class="h-7 w-7">
+              <use href="#home"></use>
+            </svg>
+            <a class="font-medium" href="../index.html"> Home </a>
+          </div>
+          <!-- All tasks -->
+          <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+            <svg class="h-7 w-7">
+              <use href="#list-bullet"></use>
+            </svg>
+            <span class="font-medium"> All Tasks </span>
+          </div>
+          <!-- calendar -->
+          <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+            <svg class="h-7 w-7">
+              <use href="#calender"></use>
+            </svg>
+            <span class="font-medium"> Calendar </span>
+          </div>
+        </div>
+        <div class="mt-4 pb-4">
+          <!-- All tasks -->
+          <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+            <svg class="h-7 w-7">
+              <use href="#cog-6-tooth"></use>
+            </svg>
+            <span class="font-medium"> Settings </span>
+          </div>
+          <!-- calendar -->
+          <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+            <svg class="h-7 w-7">
+              <use href="#question-mark-circle"></use>
+            </svg>
+            <span class="font-medium"> Help &amp; Support </span>
+          </div>
+        </div>
+        <!-- Log-out and sign-in -->
+        <div
+          class="flex items-center gap-5 p-2 mb-5 rounded-xl bottom-0 text-blue-500"
+        >
+          <svg class="h-7 w-7">
+            <use href="#arrow-left-end-on-rectangle"></use>
+          </svg>
+          <span class="font-medium"> Log Out </span>
+        </div>
+      </div>
+    </div>
+    <main class="mx-auto w-full max-w-7xl px-2.5 pb-28 sm:px-5 md:px-8 md:pb-8">
+      <!-- Add Tasks Section -->
+      <section class="add-tasks mt-6 md:mt-10">
+        <!-- calcute items -->
+        <div
+          class="box-item flex items-center justify-center md:justify-start gap-x-3 md:gap-x-10 pb-3"
+        >
+          <span
+            class="hover:bg-blue-500 bg-blue-500 text-white sm:bg-white p-2 md:shadow md:border md:border-zinc-200 sm:w-[10%] md:text-center rounded-3xl hover:text-white hover:cursor-pointer sm:text-gray-400"
+            >All</span
+          >
+          <span
+            class="hover:bg-blue-500 p-2 md:shadow md:border md:border-zinc-200 sm:w-[15%] md:text-center rounded-3xl hover:text-white hover:cursor-pointer text-gray-400"
+            >In Progress</span
+          >
+          <span
+            class="hover:bg-blue-500 p-2 md:shadow md:border md:border-zinc-200 sm:w-[15%] md:text-center rounded-3xl hover:text-white hover:cursor-pointer text-gray-400"
+            >Completed</span
+          >
+          <span
+            class="hover:bg-blue-500 p-2 md:shadow md:border md:border-zinc-200 sm:w-[15%] md:text-center rounded-3xl hover:text-white hover:cursor-pointer text-gray-400"
+            >Overdue</span
+          >
+        </div>
+
+        <!-- Add Tasks -->
+        <div>
+          <div
+            class="hidden add-task-body flex flex-col items-center mt-10 md:mt-20"
+          >
+            <img
+              src="../public/img/main-img.png"
+              alt="main-image"
+              class="m-auto w-40 md:w-60 lg:w-75"
+            />
+            <span class="text-xl md:text-2xl font-bold m-auto mb-2"
+              >No Tasks Found</span
+            >
+            <span class="text-[14px] text-gray-500 m-auto"
+              >Create a new task to get start</span
+            >
+          </div>
+
+          <!-- Tasks -->
+          <article
+            class="border border-zinc-400 text-zinc-700 mt-3 flex items-center justify-between rounded-xl gap-3 w-full p-3 shadow"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" class="shrink-0" />
+
+              <span class="text-box font-bold break-words min-w-0">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </span>
+            </div>
+
+            <svg class="h-5 w-5 shrink-0">
+              <use href="#ellipsis-vertical"></use>
+            </svg>
+          </article>
+          <article
+            class="border border-zinc-400 text-zinc-700 mt-3 flex items-center justify-between rounded-xl gap-3 w-full p-3 shadow"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" class="shrink-0" />
+
+              <span class="text-box font-bold break-words min-w-0">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </span>
+            </div>
+
+            <div class="flex gap-x-3">
+              <svg class="h-5 w-5 shrink-0">
+                <use href="#trash"></use>
+              </svg>
+              <svg class="h-5 w-5 shrink-0">
+                <use href="#pencil"></use>
+              </svg>
+            </div>
+          </article>
+          <article
+            class="border border-zinc-400 text-zinc-700 mt-3 flex items-center justify-between rounded-xl gap-3 w-full p-3 shadow"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" class="shrink-0" />
+
+              <span class="text-box font-bold break-words min-w-0">
+                Lorem ipsum adipisicing elit.
+              </span>
+            </div>
+
+            <svg class="h-5 w-5 shrink-0">
+              <use href="#ellipsis-vertical"></use>
+            </svg>
+          </article>
+          <article
+            class="border border-zinc-400 text-zinc-700 mt-3 flex items-center justify-between rounded-xl gap-3 w-full p-3 shadow"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" class="shrink-0" />
+
+              <span class="text-box font-bold break-words min-w-0">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </span>
+            </div>
+
+            <svg class="h-5 w-5 shrink-0">
+              <use href="#ellipsis-vertical"></use>
+            </svg>
+          </article>
+          <article
+            class="border border-zinc-400 text-zinc-700 mt-3 flex items-center justify-between rounded-xl gap-3 w-full p-3 shadow"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" class="shrink-0" />
+
+              <span class="text-box font-bold break-words min-w-0">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </span>
+            </div>
+
+            <svg class="h-5 w-5 shrink-0">
+              <use href="#ellipsis-vertical"></use>
+            </svg>
+          </article>
+          <article
+            class="border border-zinc-400 text-zinc-700 mt-3 flex items-center justify-between rounded-xl gap-3 w-full p-3 shadow"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" class="shrink-0" />
+
+              <span class="text-box font-bold break-words min-w-0">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </span>
+            </div>
+
+            <svg class="h-5 w-5 shrink-0">
+              <use href="#ellipsis-vertical"></use>
+            </svg>
+          </article>
+          <button
+            type="button"
+            class="hidden w-[50%] mt-5 bg-blue-500 text-white p-2 text-[14px] rounded-xl gap-x-3 cursor-pointer shadow-2xs shadow-gray-300 hover:bg-blue-700"
+          >
+            Add Tasks
+            <svg class="h-5 w-5">
+              <use href="#plus"></use>
+            </svg>
+          </button>
+          <button
+            class="md:hidden fixed bottom-0 right-0 m-4 mb-18 bg-blue-600 text-white p-3.5 rounded-full"
+          >
+            <svg class="h-7 w-7">
+              <use href="#plus"></use>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer
+      class="md:hidden fixed bottom-0 left-0 z-50 w-full bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.08)] rounded-t-2xl"
+    >
+      <section
+        class="flex items-center justify-between px-5 py-3 text-zinc-500"
+      >
+        <!-- Home -->
+        <a
+          href="../index.html"
+          class="flex flex-col justify-center items-center"
+        >
+          <svg class="h-5 w-5">
+            <use href="#home"></use>
+          </svg>
+          <span class="text-[10px]">Home</span>
+        </a>
+
+        <!-- Tasks -->
+        <a
+          href="./Tasks-page/index.html"
+          class="flex flex-col justify-center items-center"
+        >
+          <svg class="h-5 w-5">
+            <use href="#list-bullet"></use>
+          </svg>
+          <span class="text-[10px]">Tasks</span>
+        </a>
+
+        <!-- Calendar -->
+        <div class="flex flex-col justify-center items-center">
+          <svg class="h-5 w-5">
+            <use href="#calender"></use>
+          </svg>
+          <span class="text-[10px]">Calendar</span>
+        </div>
+
+        <!-- Profile -->
+        <div class="flex flex-col justify-center items-center">
+          <svg class="h-5 w-5">
+            <use href="#user-circle"></use>
+          </svg>
+          <span class="text-[10px]">Profile</span>
+        </div>
+      </section>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>
