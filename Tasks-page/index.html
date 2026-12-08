@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../style/output.css" />
     <title>Tasks</title>
   </head>
-  <body class="min-h-screen bg-gray-50 md:bg-white font-inter">
+  <body class="flex min-h-screen bg-gray-50 md:bg-white font-inter">
     <!-- All icons -->
     <svg class="hidden">
       <!-- Bars icon -->
@@ -345,7 +345,96 @@
         />
       </symbol>
     </svg>
-    <header>
+    <!-- side bar section -->
+    <section class="hidden md:inline-block section-left lg:w-[15%]  md:w-[25%] bg-blue-500 ">
+      <header>
+        <div
+          class="flex sm:items-center justify-between md:justify-start gap-5 px-2.5 py-4 sm:px-6 "
+        >
+          <!-- Desktop icon -->
+          <span class="hidden rounded-2xl bg-white p-2 md:inline-flex">
+            <svg class="h-5 w-5 text-blue-500 lg:h-7 lg:w-7">
+              <use href="#check"></use>
+            </svg>
+          </span>
+          <!-- Title -->
+          <h1
+            class="text-2xl font-bold md:text-white sm:text-3xl md:text-xl lg:text-xl"
+          >
+            TO-DO List
+          </h1>
+        </div>
+      </header>
+       <div
+          class="px-4 flex flex-col text-white"
+        >
+          
+          <!-- Menu Items -->
+          <div class="mt-10 pb-4 border-b border-zinc-400">
+            <!-- Home -->
+            <div
+              class="flex items-center gap-5 text-blue-500 bg-blue-200 p-2 mb-3 rounded-xl"
+            >
+              <svg class="h-7 w-7">
+                <use href="#home"></use>
+              </svg>
+              <a class="font-medium" href="../index.html">
+                Home
+              </a>
+            </div>
+            <!-- All tasks -->
+            <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+              <svg class="h-7 w-7">
+                <use href="#list-bullet"></use>
+              </svg>
+              <a class="font-medium" href="./Tasks-page/index.html">
+                All Tasks
+              </a>
+            </div>
+            <!-- calendar -->
+            <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+              <svg class="h-7 w-7">
+                <use href="#calender"></use>
+              </svg>
+              <span class="font-medium"> Calendar </span>
+            </div>
+            <!-- profile -->
+             <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+              <svg class="h-7 w-7">
+                <use href="#user-circle"></use>
+              </svg>
+              <span class="font-medium"> Profile </span>
+            </div>
+          </div>
+          <div class="mt-4 pb-4">
+            <!-- All tasks -->
+            <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+              <svg class="h-7 w-7">
+                <use href="#cog-6-tooth"></use>
+              </svg>
+              <span class="font-medium"> Settings </span>
+            </div>
+            <!-- calendar -->
+            <div class="flex items-center gap-5 p-2 mb-3 rounded-xl">
+              <svg class="h-7 w-7">
+                <use href="#question-mark-circle"></use>
+              </svg>
+              <span class="font-medium"> Help &amp; Support </span>
+            </div>
+          </div>
+          <!-- Log-out and sign-in -->
+          <div
+            class="flex items-center gap-5 p-2 mb-5 rounded-xl bottom-0 text-blue-500"
+          >
+            <svg class="h-7 w-7">
+              <use href="#arrow-left-end-on-rectangle"></use>
+            </svg>
+            <span class="font-medium"> Log Out </span>
+          </div>
+        </div>
+    </section>
+    <section class="section-right lg:w-[85%] md:w-[75%] w-full">
+      <header>
       <div
         class="flex sm:items-center justify-between md:justify-start gap-5 bg-blue-500 px-2.5 py-4 sm:px-6 md:bg-white md:px-8 md:py-6"
       >
@@ -676,6 +765,7 @@
         </div>
       </section>
     </footer>
+    </section>
 
     <script src="../script.js"></script>
   </body>
