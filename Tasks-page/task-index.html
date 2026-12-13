@@ -403,7 +403,9 @@
               <svg class="h-7 w-7">
                 <use href="#user-circle"></use>
               </svg>
-              <span class="font-medium"> Profile </span>
+              <a class="font-medium" href="../Profile-page/profile-index.html">
+                Profile
+              </a>
             </div>
           </div>
           <div class="mt-4 pb-4">
@@ -551,7 +553,19 @@
     <main class="mx-auto w-full max-w-7xl px-2.5 pb-28 sm:px-5 md:px-8 md:pb-8">
       <!-- Add Tasks Section -->
       <section class="add-tasks mt-6 md:mt-10">
-
+        <!-- Add Tasks Btn -->
+        <div class="flex items-center justify-end mb-7">
+          <button
+            aria-label="Add a new task"
+            class="hidden bg-blue-500 text-white md:p-2 md:text-[16px] lg:p-3 rounded-xl md:flex flex-row-reverse items-center justify-end gap-x-3 cursor-pointer shadow-2xs shadow-gray-300 hover:bg-blue-700 add-btn"
+            type="button"
+          >
+            Add Tasks
+            <svg class="h-5 w-5">
+              <use href="#plus"></use>
+            </svg>
+          </button>
+        </div>
         <!-- Add Tasks -->
         <div>
           <div
@@ -573,15 +587,6 @@
 
           <!-- Tasks -->
           <div class="tasks-body"></div>
-          <button
-            type="button"
-            class="hidden w-[50%] mt-5 bg-blue-500 text-white p-2 text-[14px] rounded-xl gap-x-3 cursor-pointer shadow-2xs shadow-gray-300 hover:bg-blue-700"
-          >
-            Add Tasks
-            <svg class="h-5 w-5">
-              <use href="#plus"></use>
-            </svg>
-          </button>
           <button
             class="add-btn md:hidden fixed bottom-0 right-0 m-4 mb-18 bg-blue-600 text-white p-3.5 rounded-full"
           >
