@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link href="../public/img/icon.png" rel="icon" type="image/x-icon" />
+    <link href="../style/output.css" rel="stylesheet" />
+    <link href="../style/input.css" rel="stylesheet" />
+  </head>
+  <body class="flex min-h-screen bg-gray-50 md:bg-white font-inter">
+    <div
+      class="flex flex-col md:w-[50%] w-[80%]  md:h-[50%] shadow-xl m-auto rounded-2xl bg-white border-4 border-blue-500 p-5"
+    >
+      <span class="font-bold text-2xl text-blue-600 m-auto mb-5">Welcom Back</span>
+      <div class="flex flex-col gap-y-8">
+        <input
+          type="email"
+          class="focus:outline-none bg-white w-full rounded-xl p-3 border-2 border-blue-500"
+          placeholder="Email"
+        />
+        <input
+          type="password"
+          class="focus:outline-none bg-white w-full rounded-xl p-3 border-2 border-blue-500"
+          placeholder="Password"
+        />
+      </div>
+      <div class="flex mt-5 mb-5 ml-1.5 mr-1.5 items-center justify-between">
+              <a href="#" class="text-[10px]  text-blue-600 font-bold ">Forgot Password</a>
+              <div class="flex items-center gap-x-1">
+                  <span class="text-[10px]  text-blue-600 font-bold ">Remember Me</span>
+                  <input type="checkbox" name="" id="">
+              </div>
+      </div>
+      <button
+        class="bg-blue-500 text-white rounded-2xl p-2 font-bold hover:bg-blue-800 hover:text-white cursor-pointer"
+      >
+        Log in
+      </button>
+      <a href="./signup.html" class="text-[10px] font-bold text-blue-600 m-auto mt-5">Create Account</a>
+    </div>
+  </body>
+</html>
