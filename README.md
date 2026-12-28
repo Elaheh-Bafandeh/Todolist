@@ -102,6 +102,10 @@ This project was developed to practice and improve skills in:
 - Tailwind CSS
 - Managing UI states and reusable JavaScript logic
 
+## 🔗 Live Demo
+
+[View Live Demo](https://elaheh-bafandeh.github.io/Todolist/)
+
 ## 👩‍💻 Author
 
 **Elaheh Bafandeh**
