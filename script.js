@@ -6,6 +6,7 @@
 // ==========================================
 
 const $ = document;
+const appBaseUrl = new URL("./", document.currentScript.src);
 
 const closeModalMobileMenu = $.querySelector(".close-modal");
 const sidebar = $.querySelector(".side-bare");
@@ -503,7 +504,12 @@ logoutBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
     sessionStorage.removeItem("isLoggedIn");
 
-    window.location.href = "../Login-Sign in/login.html";
+    const loginUrl = new URL(
+      "Login-Sign%20in/login.html",
+      appBaseUrl
+    );
+
+    window.location.href = loginUrl.href;
   });
 });
 
