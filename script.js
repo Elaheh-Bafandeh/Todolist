@@ -5,39 +5,115 @@
 // 1. DOM Elements
 // ==========================================
 
-const closeModalMobileMenu = document.querySelector(".close-modal");
-const sidebar = document.querySelector(".side-bare");
-const burgerMenu = document.querySelector(".berger-menu");
+const $ = document;
 
-const addBtn = document.querySelectorAll(".add-btn");
-const addTaskBody = document.querySelector("#add-task-body");
-const todoBody = document.querySelector(".todo-body");
-const closeModal = document.querySelectorAll(".close-modal");
+const closeModalMobileMenu = $.querySelector(".close-modal");
+const sidebar = $.querySelector(".side-bare");
+const burgerMenu = $.querySelector(".berger-menu");
 
-const addTaskBtn = document.querySelector("#add");
-const tasksBody = document.querySelector(".tasks-body");
-const taskNameInput = document.querySelector("#task-name-input");
+const addBtn = $.querySelectorAll(".add-btn");
+const addTaskBody = $.querySelector("#add-task-body");
+const todoBody = $.querySelector(".todo-body");
+const closeModal = $.querySelectorAll(".close-modal");
 
-const totalBoxCount = document.querySelector(".total");
-const completedBoxCount = document.querySelector(".completed");
-const inProgress = document.querySelector(".inprogress");
+const addTaskBtn = $.querySelector("#add");
+const tasksBody = $.querySelector(".tasks-body");
+const taskNameInput = $.querySelector("#task-name-input");
 
-const addModalScreen = document.querySelector(".add-modal");
-const deleteModalScreen = document.querySelector(".delete-modal");
-const editModalScreen = document.querySelector(".edit-modal");
+const totalBoxCount = $.querySelector(".total");
+const completedBoxCount = $.querySelector(".completed");
+const inProgress = $.querySelector(".inprogress");
 
-const deleteBtn = document.querySelector("#delete-btn");
-const editInput = document.querySelector("#edit-input");
-const editBtn = document.querySelector(".edit");
+const addModalScreen = $.querySelector(".add-modal");
+const deleteModalScreen = $.querySelector(".delete-modal");
+const editModalScreen = $.querySelector(".edit-modal");
 
-const categoryModal = document.querySelector(".categorie-modal");
-const categoryBtn = document.querySelector(".categori-btn");
+const deleteBtn = $.querySelector("#delete-btn");
+const editInput = $.querySelector("#edit-input");
+const editBtn = $.querySelector(".edit");
 
-const xMark = document.querySelectorAll(".x-mark");
-const categoryItems = document.querySelectorAll(".item");
+const categoryModal = $.querySelector(".categorie-modal");
+const categoryBtn = $.querySelector(".categori-btn");
+
+const xMark = $.querySelectorAll(".x-mark");
+const categoryItems = $.querySelectorAll(".item");
+
+const logoutBtns = $.querySelectorAll(".logout-btn");
+const loginForm = $.querySelector("#login-form");
+
+const emailInput = $.querySelector("#email");
+const passwordInput = $.querySelector("#password");
+
+const loginMessage = $.querySelector("#login-message");
+
+const profileEditModal = $.querySelector(".profile-edit-modal");
+const editProfileBtn = $.querySelector("#edit-profile");
+const saveProfileBtn = $.querySelector(".save-profile-btn");
+
+const usernameInputProfile = $.querySelector("#username-input");
+const emailInputProfile = $.querySelector("#email-input");
+const locationInputProfile = $.querySelector("#location-input");
+
+const userNameProfile = $.querySelectorAll(".user-name");
+const userEmailProfile = $.querySelectorAll(".user-email");
+const userLocationProfile = $.querySelectorAll(".location");
 
 let selectedTaskId = null;
 
+
+// ==========================================
+// User
+// ==========================================
+
+const user = {
+  name: "Elaheh Bafandeh",
+  email: "elahehbafandeh18@gmail.com",
+  password: 123456,
+  location: "Tehran-Tehran",
+};
+// ==========================================
+// Load Saved User Information
+// ==========================================
+
+try {
+  const savedProfile = JSON.parse(localStorage.getItem("profile"));
+
+  if (savedProfile && typeof savedProfile === "object") {
+    if (typeof savedProfile.name === "string") {
+      user.name = savedProfile.name;
+    }
+
+    if (typeof savedProfile.email === "string") {
+      user.email = savedProfile.email;
+    }
+
+    if (typeof savedProfile.location === "string") {
+      user.location = savedProfile.location;
+    }
+  }
+} catch (error) {
+  console.error("Could not load profile:", error);
+}
+
+// ==========================================
+// Save User Information
+// ==========================================
+
+const renderProfile = () => {
+  userNameProfile.forEach((element) => {
+    element.textContent = user.name;
+  });
+
+  userEmailProfile.forEach((element) => {
+    element.textContent = user.email;
+  });
+
+  userLocationProfile.forEach((element) => {
+    element.textContent = user.location;
+  });
+};
+
+renderProfile();
 
 // ==========================================
 // 2. Get Tasks From LocalStorage
@@ -85,6 +161,7 @@ const closeModalScreen = () => {
   addModalScreen?.classList.add("hidden");
   deleteModalScreen?.classList.add("hidden");
   editModalScreen?.classList.add("hidden");
+  profileEditModal?.classList.add("hidden");
 
   selectedTaskId = null;
 };
@@ -416,4 +493,99 @@ if (categoryBtn) {
 
   categoryBtn.addEventListener("click", showCategoryModal);
 
+}
+
+// ==========================================
+// 17. LogOut & Login Buttons
+// ==========================================
+
+logoutBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    sessionStorage.removeItem("isLoggedIn");
+
+    window.location.href = "../Login-Sign in/login.html";
+  });
+});
+
+if (loginForm) {
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (
+      emailInput.value.trim() === user.email &&
+      passwordInput.value === String(user.password)
+    ) {
+      sessionStorage.setItem("isLoggedIn", "true");
+
+      window.location.replace("../index.html");
+    } else {
+      loginMessage.textContent = "Email or Password is incorrect";
+    }
+  });
+}
+
+
+// ==========================================
+// 18. Edit Profile
+// ==========================================
+
+// Open Profile Modal
+if (editProfileBtn && profileEditModal) {
+  editProfileBtn.addEventListener("click", () => {
+    usernameInputProfile.value = user.name;
+    emailInputProfile.value = user.email;
+    locationInputProfile.value = user.location;
+
+    profileEditModal.classList.remove("hidden");
+  });
+}
+// Save Profile Changes
+if (saveProfileBtn) {
+  saveProfileBtn.addEventListener("click", () => {
+
+    const newName = usernameInputProfile.value.trim();
+    const newEmail = emailInputProfile.value.trim();
+    const newLocation = locationInputProfile.value.trim();
+
+    if (!newName || !newEmail || !newLocation) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    if (!emailInputProfile.checkValidity()) {
+      alert("Please enter a valid email address");
+      return;
+    }
+
+    // Update user information
+    user.name = newName;
+    user.email = newEmail;
+    user.location = newLocation;
+
+    // Save in LocalStorage
+    localStorage.setItem(
+      "profile",
+      JSON.stringify({
+        name: user.name,
+        email: user.email,
+        location: user.location,
+      })
+    );
+
+    // Update Profile UI
+    userNameProfile.forEach((element) => {
+      element.textContent = user.name;
+    });
+
+    userEmailProfile.forEach((element) => {
+      element.textContent = user.email;
+    });
+
+    userLocationProfile.forEach((element) => {
+      element.textContent = user.location;
+    });
+
+    // Close Modal
+    profileEditModal.classList.add("hidden");
+  });
 }

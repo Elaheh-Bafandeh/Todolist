@@ -459,14 +459,15 @@
           </div>
         </div>
         <!-- Log-out and sign-in -->
-        <div
-          class="flex items-center gap-5 p-2 mb-5 rounded-xl bottom-0 text-blue-500"
+        <button
+          type="button"
+          class="logout-btn login-btn flex items-center gap-5 p-2 mb-5 rounded-xl text-white cursor-pointer"
         >
           <svg class="h-7 w-7">
             <use href="#arrow-left-end-on-rectangle"></use>
           </svg>
-          <span class="font-medium"> Log Out </span>
-        </div>
+          <span>Log Out</span>
+        </button>
       </div>
     </section>
     <section class="section-right lg:w-[85%] md:w-[75%] w-full">
@@ -574,14 +575,15 @@
             </div>
           </div>
           <!-- Log-out and sign-in -->
-          <div
-            class="flex items-center gap-5 p-2 mb-5 rounded-xl bottom-0 text-blue-500"
+          <button
+            type="button"
+            class="logout-btn flex items-center gap-5 p-2 mb-5 rounded-xl text-blue-500 cursor-pointer"
           >
             <svg class="h-7 w-7">
               <use href="#arrow-left-end-on-rectangle"></use>
             </svg>
-            <span class="font-medium"> Log Out </span>
-          </div>
+            <span class="font-medium">Log Out</span>
+          </button>
         </div>
       </div>
       <main
@@ -614,6 +616,7 @@
               </div>
               <button
                 aria-label="Edit Profile"
+                id="edit-profile"
                 class="w-[50%] lg:w-[50%] flex flex-row-reverse items-center justify-center bg-blue-500 text-white p-2 lg:text-[16px] text-[10px] rounded-xl gap-x-3 cursor-pointer shadow-2xs shadow-gray-300 hover:bg-blue-700"
                 type="button"
               >
@@ -652,7 +655,7 @@
                 <svg class="lg:h-7 lg:w-7 h-4 w-4">
                   <use href="#map-pin"></use>
                 </svg>
-                <span class="user-email lg:text-[18px] text-[12px]"
+                <span class=" lg:text-[18px] text-[12px]"
                   >Location</span
                 >
               </div>
@@ -665,7 +668,7 @@
                 <svg class="lg:h-7 lg:w-7 h-4 w-4">
                   <use href="#calender"></use>
                 </svg>
-                <span class="user-email lg:text-[18px] text-[12px] text-gra"
+                <span class=" lg:text-[18px] text-[12px] text-gra"
                   >Member Since</span
                 >
               </div>
@@ -764,9 +767,9 @@
         </div>
         <!-- Edit task modal -->
         <div
-          class="edit-modal hidden fixed inset-0 z-70 flex items-center justify-center bg-black/30 backdrop-blur-sm w-full"
+          class="profile-edit-modal hidden fixed inset-0 z-70 flex items-center justify-center bg-black/30 backdrop-blur-sm w-full"
         >
-          <div class="w-175 h-50 bg-white rounded-2xl p-3">
+          <div class="w-175 h-300 bg-white rounded-2xl p-3">
             <button
               aria-label="Close menu"
               class="close-modal cursor-pointer"
@@ -779,9 +782,25 @@
             <div class="">
               <input
                 type="text"
-                name=""
-                id="edit-input"
-                placeholder="Task name"
+                id="username-input"
+                placeholder="Username"
+                required
+                class="border border-black/30 focus:outline-none w-full p-3 rounded-2xl mt-3"
+              />
+
+              <input
+                type="email"
+                id="email-input"
+                placeholder="Email"
+                required
+                class="border border-black/30 focus:outline-none w-full p-3 rounded-2xl mt-3"
+              />
+
+              <input
+                type="text"
+                id="location-input"
+                placeholder="Location"
+                required
                 class="border border-black/30 focus:outline-none w-full p-3 rounded-2xl mt-3"
               />
               <div
@@ -790,7 +809,7 @@
               >
                 <button
                   type="button"
-                  class="edit bg-blue-500 hover:bg-blue-700 text-white rounded-2xl p-3 w-1/5 cursor-pointer"
+                  class="save-profile-btn bg-blue-500 hover:bg-blue-700 text-white rounded-2xl p-3 w-1/5 cursor-pointer"
                 >
                   Edit
                 </button>
@@ -824,7 +843,7 @@
 
           <!-- Tasks -->
           <a
-            href="./Tasks-page/index.html"
+            href="../Tasks-page/task-index.html"
             class="flex flex-col justify-center items-center"
           >
             <svg class="h-5 w-5">
